@@ -40,6 +40,7 @@ public class Robot {
     public static void periodic(Telemetry telemetry) {
         TelemetryManager panels = PanelsTelemetry.INSTANCE.getTelemetry();
         shooter.periodic(panels);
+        drivetrain.periodic(panels);
 
         panels.update();
     }
