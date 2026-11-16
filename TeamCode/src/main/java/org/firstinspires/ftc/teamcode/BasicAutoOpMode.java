@@ -78,7 +78,7 @@ public class BasicAutoOpMode extends LinearOpMode {
         waitForStart();
 
         Robot.drivetrain.resetPostion();
-        Robot.drivetrain.arcadeDrive(1, 0);
+        Robot.drivetrain.arcadeDrive(0.5, 0);
         TelemetryManager telemetry = PanelsTelemetry.INSTANCE.getTelemetry();
         telemetry.addData("Left", Robot.drivetrain.getLeftDistanceMeters());
         telemetry.addData("Right", Robot.drivetrain.getRightDistanceMeters());
