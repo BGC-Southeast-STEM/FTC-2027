@@ -17,9 +17,16 @@ public class Robot {
 
     public static Uptake uptake;
     public static Camera camera;
+    public static Gyro gyro;
     public static Gamepad driverController;
 
+    public static Gamepad operatorController;
+
+    public static Auto auto;
+
     private static boolean isInitialized = false;
+
+    private static OpMode currentOpmode;
 
     public static void init(OpMode op){
 
@@ -30,17 +37,25 @@ public class Robot {
             isInitialized = true;
         }
 
+        currentOpmode = op;
+
         drivetrain = new Drivetrain(op.hardwareMap);
         intake = new Intake(op.hardwareMap);
         uptake = new Uptake(op.hardwareMap);
         shooter = new Shooter(op.hardwareMap);
+        gyro = new Gyro(op.hardwareMap);
         driverController = op.gamepad1;
+        operatorController = op.gamepad2;
+        auto = new Auto();
     }
 
-    public static void periodic(Telemetry telemetry) {
+    public static void periodic() {
+
+
         TelemetryManager panels = PanelsTelemetry.INSTANCE.getTelemetry();
         shooter.periodic(panels);
         drivetrain.periodic(panels);
+        gyro.periodic(panels);
 
         panels.update();
     }
