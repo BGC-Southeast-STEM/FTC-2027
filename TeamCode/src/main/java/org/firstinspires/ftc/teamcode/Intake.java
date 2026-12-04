@@ -25,6 +25,11 @@ public class Intake {
         IntakeMotor.setPower(power);
 
     }
+
+    public void backwards(double power){
+        IntakeMotor.setPower(power);
+
+    }
 }
 
 

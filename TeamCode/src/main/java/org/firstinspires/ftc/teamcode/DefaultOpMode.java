@@ -61,7 +61,7 @@ public class DefaultOpMode extends OpMode
         double drive = -Robot.driverController.left_stick_y;
         double turn  =  -Robot.driverController.left_stick_x;
         double intakePower = Robot.operatorController.left_trigger;
-        double shoot = Robot.operatorController.right_trigger;
+        double back = - Robot.operatorController.right_trigger;
         boolean uptakeOn = Robot.operatorController.y;
         // Tank Mode uses one stick to control each wheel.
         // - This requires no math, but it is hard to drive forward slowly and keep straight.
@@ -79,22 +79,24 @@ public class DefaultOpMode extends OpMode
         }
 
         if(gamepad2.bWasPressed()){
-            RPM = 2750;
+            RPM = 2700;
         }
 
         if (gamepad2.leftBumperWasPressed()){
             RPM = 0;
         }
         if(gamepad2.dpadDownWasPressed()){
-            RPM -= 250;
+            RPM -= 100;
         } else if (gamepad2.dpadUpWasPressed()) {
-            RPM += 250;
+            RPM += 100;
         }
+
 
 
         Robot.shooter.spinShoot(RPM);
         
         Robot.intake.spin(intakePower);
+        Robot.intake.backwards(back);
         Robot.uptake.spin(uptakeOn);
 
         Robot.periodic();

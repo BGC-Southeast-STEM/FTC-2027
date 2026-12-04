@@ -56,8 +56,8 @@ public class Auto{
 
             yeild();
 
-        }while( Math.abs(forward - turnAmount) <= angle);
-
+        }while( Math.abs(forward - turnAmount) <= Math.abs(angle));
+        Robot.drivetrain.tankDrive(0,0);
     }
 
     public void moveStraight(double distanceMeters){
