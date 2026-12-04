@@ -31,22 +31,20 @@ public class Robot {
     public static void init(OpMode op){
 
         if (!isInitialized) {
-
-
             // Create subsystems
+            drivetrain = new Drivetrain(op.hardwareMap);
+            intake = new Intake(op.hardwareMap);
+            uptake = new Uptake(op.hardwareMap);
+            shooter = new Shooter(op.hardwareMap);
+            gyro = new Gyro(op.hardwareMap);
+            driverController = op.gamepad1;
+            operatorController = op.gamepad2;
+            auto = new Auto();
+
             isInitialized = true;
         }
 
         currentOpmode = op;
-
-        drivetrain = new Drivetrain(op.hardwareMap);
-        intake = new Intake(op.hardwareMap);
-        uptake = new Uptake(op.hardwareMap);
-        shooter = new Shooter(op.hardwareMap);
-        gyro = new Gyro(op.hardwareMap);
-        driverController = op.gamepad1;
-        operatorController = op.gamepad2;
-        auto = new Auto();
     }
 
     public static void periodic() {
