@@ -15,7 +15,7 @@ public class Gyro {
     private static final double YAW_OFFSET = 0.0;
     double yawAngle;
 
-    public Gyro(HardwareMap hardware) {
+    public void init(HardwareMap hardware) {
         gyro = hardware.get(IMU.class, "imu");
         gyro.initialize(new IMU.Parameters(new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP, RevHubOrientationOnRobot.UsbFacingDirection.LEFT)));
         gyro.resetYaw();

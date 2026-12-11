@@ -15,7 +15,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 public class Intake {
     private DcMotor IntakeMotor = null;
 
-    public Intake(HardwareMap hardware) {
+    public void init(HardwareMap hardware) {
         IntakeMotor = hardware.get(DcMotor.class, "intake");
 
 

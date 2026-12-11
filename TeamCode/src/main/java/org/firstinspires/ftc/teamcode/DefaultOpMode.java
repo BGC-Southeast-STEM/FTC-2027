@@ -60,8 +60,8 @@ public class DefaultOpMode extends OpMode
         // - This uses basic math to combine motions and is easier to drive straight.
         double drive = -Robot.driverController.left_stick_y;
         double turn  =  -Robot.driverController.left_stick_x;
-        double intakePower = Robot.operatorController.left_trigger;
-        double back = - Robot.operatorController.right_trigger;
+        double intakePower = - Robot.operatorController.left_trigger;
+        double back =  Robot.operatorController.right_trigger;
         boolean uptakeOn = Robot.operatorController.y;
         // Tank Mode uses one stick to control each wheel.
         // - This requires no math, but it is hard to drive forward slowly and keep straight.

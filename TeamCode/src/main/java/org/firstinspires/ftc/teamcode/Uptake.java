@@ -11,10 +11,8 @@ import com.qualcomm.robotcore.hardware.configuration.annotations.ServoTypes;
 public class Uptake {
     private Servo UptakeMotor = null;
 
-    public Uptake(HardwareMap hardware) {
+    public void init(HardwareMap hardware) {
         UptakeMotor = hardware.get(Servo.class, "uptake");
-
-
     }
 
     public void spin(boolean uptake) {

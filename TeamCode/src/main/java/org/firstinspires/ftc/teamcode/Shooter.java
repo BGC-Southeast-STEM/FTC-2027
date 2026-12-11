@@ -24,7 +24,7 @@ public class Shooter {
 
     private double targetSpeed;
 
-    public Shooter(HardwareMap hardware) {
+    public void init(HardwareMap hardware) {
         ShooterMotor = hardware.get(DcMotorEx.class, "shooter");
         voltageSensor = hardware.get(VoltageSensor.class, "Control Hub");
         //gamepad1.

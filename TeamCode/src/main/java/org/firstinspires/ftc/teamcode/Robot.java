@@ -31,18 +31,25 @@ public class Robot {
     public static void init(OpMode op){
 
         if (!isInitialized) {
+            System.out.println("Running Init");
             // Create subsystems
-            drivetrain = new Drivetrain(op.hardwareMap);
-            intake = new Intake(op.hardwareMap);
-            uptake = new Uptake(op.hardwareMap);
-            shooter = new Shooter(op.hardwareMap);
-            gyro = new Gyro(op.hardwareMap);
+            drivetrain = new Drivetrain();
+            intake = new Intake();
+            uptake = new Uptake();
+            shooter = new Shooter();
+            gyro = new Gyro();
             driverController = op.gamepad1;
-            operatorController = op.gamepad2;
+            operatorController  = op.gamepad2;
             auto = new Auto();
 
             isInitialized = true;
         }
+
+        drivetrain.init(op.hardwareMap);
+        intake.init(op.hardwareMap);
+        uptake.init(op.hardwareMap);
+        shooter.init(op.hardwareMap);
+        gyro.init(op.hardwareMap);
 
         currentOpmode = op;
     }

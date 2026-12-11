@@ -15,19 +15,22 @@ public class Auto{
     public void shootPreloads(){
         ElapsedTime timer = new ElapsedTime();
         timer.reset();
-        while (timer.seconds()<=15){
+        while (timer.seconds()<=10){
             while (timer.seconds()<=1.75){
                 Robot.shooter.spinShoot(2500);
                 yeild();
             }
-            while (timer.seconds()<= 3){
+            while (timer.seconds()<= 3.5){
                 Robot.shooter.spinShoot(2500);
                 Robot.uptake.spin(true);
+                yeild();
             }
-            Robot.shooter.spinShoot(2500);
-            Robot.uptake.spin(true);
-            Robot.intake.spin(0.75);
-            yeild();
+            while (timer.seconds() <=10 ) {
+                Robot.shooter.spinShoot(2500);
+                Robot.uptake.spin(true);
+                Robot.intake.spin(1.0);
+                yeild();
+            }
         }
 
         Robot.shooter.spinShoot(0);

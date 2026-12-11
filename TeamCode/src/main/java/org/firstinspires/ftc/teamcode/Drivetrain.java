@@ -6,8 +6,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.Range;
 
 public class Drivetrain {
-    private final DcMotor leftMotor;
-    private final DcMotor rightMotor;
+    private DcMotor leftMotor;
+    private DcMotor rightMotor;
     public boolean isTankDrive = true;
 
     // 28 ticks per motor rev
@@ -15,7 +15,7 @@ public class Drivetrain {
     // 0.09 meter wheel diameter
     private static final double TICKS_PER_METER = (28 * 20) / (0.09 * Math.PI);
 
-    public Drivetrain(HardwareMap hw) {
+    public void init(HardwareMap hw) {
         // Initialize the hardware variables. Note that the strings used here as parameters
         // to 'get' must correspond to the names assigned during the robot configuration
         // step (using the FTC Robot Controller app on the phone).
